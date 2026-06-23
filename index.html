@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fast, dynamic, and free GST Calculator built for Digital Heroes.">
+    <title>GST Calculator | Digital Heroes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="calculator-card">
+            <header class="calc-header">
+                <h1>GST Calculator</h1>
+                <p>Calculate Net, GST, and Total instantly.</p>
+            </header>
+
+            <div class="input-group">
+                <label for="net-price">Net Price (₹)</label>
+                <input type="number" id="net-price" placeholder="e.g. 1000" min="0" step="any">
+            </div>
+
+            <div class="input-group">
+                <label>GST Rate (%)</label>
+                <div class="gst-chips">
+                    <button class="chip active" data-rate="5">
+                        <span class="rate">5%</span>
+                        <span class="context">(Small Parts)</span>
+                    </button>
+                    <button class="chip" data-rate="12">
+                        <span class="rate">12%</span>
+                        <span class="context">(Standard Fixtures)</span>
+                    </button>
+                    <button class="chip" data-rate="18">
+                        <span class="rate">18%</span>
+                        <span class="context">(Brass & Lighting)</span>
+                    </button>
+                    <button class="chip" data-rate="28">
+                        <span class="rate">28%</span>
+                        <span class="context">(Luxury/Imports)</span>
+                    </button>
+                </div>
+                <div class="custom-gst-wrap">
+                    <label for="custom-gst" class="sr-only">Custom GST Rate</label>
+                    <input type="number" id="custom-gst" placeholder="Custom %" min="0" step="any">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="total-price-input">Total Price (₹) <small style="color: var(--text-muted); font-weight: normal; margin-left: 6px;">(Auto-calculates Net)</small></label>
+                <input type="number" id="total-price-input" placeholder="e.g. 1180" min="0" step="any">
+            </div>
+
+            <div class="results-grid">
+                <div class="result-box">
+                    <span class="result-label">GST Amount</span>
+                    <span class="result-value" id="gst-amount">₹ 0.00</span>
+                </div>
+                <div class="result-box total">
+                    <span class="result-label">Total Price</span>
+                    <span class="result-value" id="total-price">₹ 0.00</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="copy-btn" class="action-btn">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy Breakdown
+                </button>
+                <button id="save-btn" class="action-btn">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Save to Ledger
+                </button>
+            </div>
+
+            <!-- Mandatory Button -->
+            <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="digital-heroes-btn">
+                Built for Digital Heroes
+            </a>
+        </main>
+
+        <section class="ledger-card">
+            <div class="ledger-header">
+                <h2>Recent Ledger</h2>
+                <button id="clear-ledger" class="clear-btn">Clear</button>
+            </div>
+            <div class="table-container">
+                <table id="ledger-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Net</th>
+                            <th>Rate</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-body">
+                        <!-- rows inserted via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-ledger-msg" class="empty-state">No recent calculations saved.</div>
+        </section>
+        
+        <footer class="app-footer">
+            <p>Developed by <strong>Saurav Singh</strong></p>
+            <p>Email: <a href="mailto:sauravsingh98866@gmail.com">sauravsingh98866@gmail.com</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
